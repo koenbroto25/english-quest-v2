@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10152d">
+<title>English Quest V2 — Holiday Festival</title>
+<style>
+:root{--bg:#10152d;--panel:#1b2344;--panel2:#252f59;--ink:#f6f7ff;--muted:#b9c2e6;--gold:#ffd166;--mint:#6ee7b7;--pink:#ff79a8;--blue:#83c5ff;--bad:#ff8b8b;--line:#3c4775}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#263566 0,#10152d 42%,#0b1024 100%);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;border:0;color:inherit}.wrap{max-width:900px;margin:auto;padding:16px 14px 44px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.brand{display:flex;gap:10px;align-items:center}.logo{font-size:30px;background:#344477;border-radius:14px;padding:8px}.brand h1{font-size:18px;margin:0}.brand small{color:var(--muted)}.pill{background:#26335f;border:1px solid var(--line);border-radius:99px;padding:8px 12px;font-weight:800;font-size:13px;white-space:nowrap}
+.hero{background:linear-gradient(135deg,#313e78,#6a438c);border:1px solid #6573b0;border-radius:24px;padding:22px;position:relative;overflow:hidden}.hero:after{content:"🎧 🎵 ✨";position:absolute;right:14px;bottom:8px;font-size:42px;opacity:.35}.hero h2{font-size:clamp(25px,6vw,38px);line-height:1.05;margin:4px 0 10px;max-width:560px}.hero p{color:#e0e5ff;max-width:560px;margin:0 0 16px}.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{background:#ffffff18;border:1px solid #ffffff2e;border-radius:12px;padding:8px 11px;font-size:13px}
+.section-title{display:flex;align-items:end;justify-content:space-between;margin:22px 2px 10px}.section-title h3{margin:0;font-size:18px}.section-title small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mode{background:linear-gradient(145deg,var(--panel),#171e3a);border:1px solid var(--line);border-radius:18px;padding:14px;min-height:128px;text-align:left;transition:.15s}.mode:active{transform:scale(.98)}.mode .emoji{font-size:30px}.mode strong{display:block;margin:7px 0 3px}.mode small{color:var(--muted);line-height:1.35;display:block}.mode .count{color:var(--gold);font-size:12px;font-weight:800;margin-top:8px}
+.card{background:#1a2242;border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:14px}.hidden{display:none!important}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.back{background:#303b69;padding:9px 13px;border-radius:12px;font-weight:750}.progress{height:9px;background:#30395f;border-radius:20px;overflow:hidden;margin:12px 0}.progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--gold));width:0;transition:width .25s}
+.eyebrow{color:var(--gold);font-weight:850;font-size:12px;text-transform:uppercase;letter-spacing:.09em}.question{font-size:clamp(20px,5vw,27px);line-height:1.25;margin:9px 0 16px}.visual{font-size:clamp(76px,20vw,120px);text-align:center;padding:14px;background:linear-gradient(145deg,#303c70,#242c51);border-radius:20px;margin:10px 0}.scene{background:#29345f;border-radius:16px;padding:15px;text-align:center;font-size:16px;line-height:1.6;margin:12px 0}.options{display:grid;grid-template-columns:1fr 1fr;gap:9px}.opt{background:#2a355f;border:1px solid #4b588a;padding:14px 10px;border-radius:14px;font-weight:750;min-height:54px}.opt:active{transform:scale(.98)}.opt.correct{background:#145b4c;border-color:var(--mint)}.opt.wrong{background:#642f49;border-color:var(--bad)}.opt:disabled{cursor:default;opacity:1}
+.action{background:linear-gradient(135deg,#ffca63,#ff9d57);color:#25203b;font-weight:900;padding:13px 18px;border-radius:14px;width:100%;margin-top:12px}.secondary{background:#35416f;color:white;font-weight:800;padding:11px 14px;border-radius:12px}.feedback{margin-top:12px;padding:12px;border-radius:13px;background:#26345c;color:#e9edff;line-height:1.5}.feedback.good{border:1px solid #319b7c}.feedback.bad{border:1px solid #b85d77}
+input[type=text]{width:100%;background:#111936;border:1px solid #586594;border-radius:12px;padding:14px;color:white;outline:none;margin:8px 0}
+.listenbox{background:linear-gradient(135deg,#293a70,#513d77);border-radius:18px;padding:16px;margin:12px 0;text-align:center}.listenbox .big{font-size:45px}.listenbox button{margin:6px 3px}.youtube{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:14px;background:#080d1e;margin:12px 0}.youtube iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.footer{color:#8f9bc9;font-size:12px;text-align:center;margin:24px 0 0}.toast{color:var(--mint);font-weight:800}.mini{font-size:12px;color:var(--muted)}.rank{display:flex;justify-content:space-between;padding:10px;background:#27325b;border-radius:12px;margin:6px 0}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wrap{padding:22px}.hero{padding:30px}.options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">🗺️</div><div><h1>ENGLISH QUEST <span style="color:var(--gold)">V2</span></h1><small>Holiday Festival · Grade 9</small></div></div>
+ <div class="pill">⭐ <span id="xpTop">0</span> XP</div>
+</header>
+
+<main id="home">
+ <section class="hero">
+  <div class="eyebrow">Your holiday adventure starts here</div>
+  <h2>Ready for the<br>English Festival?</h2>
+  <p>Jelajahi dunia mini-game, dengarkan percakapan, pecahkan teka-teki, dan kumpulkan XP. Belajar bahasa Inggris tanpa terasa seperti ujian!</p>
+  <div class="stats"><div class="stat">🎮 7 Game Zones</div><div class="stat">🏆 50 Challenges</div><div class="stat">📱 Mobile Friendly</div></div>
+ </section>
+ <section class="card">
+  <div class="eyebrow">Player profile</div>
+  <div class="row" style="gap:12px"><div style="flex:1"><label class="mini" for="playerName">Nama / nickname pemain</label><input id="playerName" type="text" maxlength="24" placeholder="Contoh: EnglishStar09"></div><div style="font-size:36px">🧑‍🚀</div></div>
+  <div class="mini">Progres tersimpan di browser/perangkat ini. Belum tersambung ke leaderboard kelas.</div>
+ </section>
+ <div class="section-title"><h3>Choose your adventure</h3><small>50 challenges total</small></div>
+ <section class="grid" id="zones"></section>
+ <section class="card">
+  <div class="row"><strong>🏅 My Progress</strong><button class="secondary" onclick="showResults()">View results</button></div>
+  <div class="progress"><i id="homeProgress"></i></div>
+  <div class="row mini"><span id="doneLabel">0 / 50 challenges completed</span><span id="percentLabel">0%</span></div>
+  <button class="secondary" style="width:100%;margin-top:12px" onclick="exportCSV()">⬇ Export my results (CSV)</button>
+  <button class="secondary" style="width:100%;margin-top:8px" onclick="resetProgress()">Reset local progress</button>
+ </section>
+</main>
+
+<section id="game" class="hidden">
+ <div class="row"><button class="back" onclick="goHome()">← Festival Map</button><div class="pill" id="zonePill">ZONE</div></div>
+ <div class="card">
+  <div class="row"><div><div class="eyebrow" id="modeEyebrow">CHALLENGE</div><div class="mini" id="challengeCount">1 / 10</div></div><div class="pill">⭐ <span id="xpGame">0</span> XP</div></div>
+  <div class="progress"><i id="gameProgress"></i></div>
+  <div id="challengeBody"></div>
+  <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+  <button id="nextBtn" class="action hidden" onclick="nextChallenge()">Continue ➜</button>
+ </div>
+</section>
+
+<section id="results" class="hidden">
+ <div class="row"><button class="back" onclick="goHome()">← Festival Map</button><div class="pill">🏆 My Results</div></div>
+ <div class="card">
+  <div style="text-align:center;font-size:52px">🏆</div>
+  <h2 style="text-align:center;margin:4px">Adventure Summary</h2>
+  <div class="stats" style="justify-content:center"><div class="stat">⭐ <b id="resultXP">0</b> XP</div><div class="stat">✅ <b id="resultDone">0</b> completed</div><div class="stat">🎯 <b id="resultAccuracy">0%</b> accuracy</div></div>
+  <div id="resultZones" style="margin-top:15px"></div>
+  <button class="action" onclick="goHome()">Back to Festival</button>
+ </div>
+</section>
+<div class="footer">English Quest V2 · Offline-first prototype · Made for learning and fun</div>
+</div>
+<script>
+const zones=[
+ {id:"picture",name:"Picture Vocabulary Hunt",icon:"🖼️",desc:"Kenali benda, cocokkan gambar, dan temukan kata.",count:10},
+ {id:"listening",name:"Listening Café",icon:"🎧",desc:"Dengarkan percakapan dan pilih respons yang tepat.",count:8},
+ {id:"music",name:"Music Festival",icon:"🎤",desc:"Music video, vocabulary, meaning, dan lyric-inspired challenge.",count:6},
+ {id:"dialogue",name:"Dialogue Detective",icon:"🕵️",desc:"Lengkapi percakapan dan susun respons.",count:8},
+ {id:"recount",name:"Recount Adventure",icon:"🧭",desc:"Urutkan cerita, pahami kejadian, dan gunakan past tense.",count:6},
+ {id:"puzzle",name:"Word Puzzle Arcade",icon:"🧩",desc:"Unscramble, missing letters, dan word meaning.",count:6},
+ {id:"treasure",name:"Final Treasure Hunt",icon:"💎",desc:"Tantangan campuran untuk membuka harta karun.",count:6}
+];
+const Q={
+picture:[
+["visual","Which word matches this picture?","🍍",["Pineapple","Watermelon","Pumpkin","Coconut"],0,"Pineapple = nanas."],
+["visual","Which word matches this picture?","🧤",["Gloves","Socks","Shoes","Scarf"],0,"Gloves = sarung tangan."],
+["visual","Which word matches this picture?","🦉",["Eagle","Owl","Parrot","Dove"],1,"Owl = burung hantu."],
+["visual","Which word matches this picture?","🧳",["Backpack","Suitcase","Wallet","Basket"],1,"Suitcase = koper."],
+["visual","Which word matches this picture?","🌧️☂️",["Sunglasses","Umbrella","Raincoat","Boots"],1,"Umbrella = payung."],
+["visual","Which word matches this picture?","🧹",["Broom","Brush","Mop","Shovel"],0,"Broom = sapu."],
+["visual","Which word matches this picture?","🪴",["Flower vase","Plant pot","Water bottle","Candle"],1,"Plant pot = pot tanaman."],
+["visual","Which word matches this picture?","🧭",["Compass","Clock","Camera","Map"],0,"Compass = kompas."],
+["visual","Which word matches this picture?","🛶",["Ferry","Submarine","Canoe","Sailboat"],2,"Canoe = kano."],
+["visual","Which word matches this picture?","🪜",["Bridge","Ladder","Fence","Stairs"],1,"Ladder = tangga."]
+],
+listening:[
+["listen","Listen to the conversation. Where do they want to go?","A: What should we do this weekend?\nB: Let's visit the science museum. I want to see the robot exhibition.",["A shopping mall","A science museum","A beach","A library"],1,"They want to visit the science museum."],
+["listen","What time will the friends meet?","A: Are you free at three?\nB: I have a class then. Can we meet at half past four?\nA: Sure!",["3:00","3:30","4:00","4:30"],3,"Half past four means 4:30."],
+["listen","Why is Maya calling Riko?","A: Hi, Riko. I'm calling to remind you about our group project.\nB: Oh, thanks. I'll bring the pictures tomorrow.",["To invite him to a party","To remind him about a project","To borrow a book","To cancel a meeting"],1,"Maya reminds Riko about their group project."],
+["listen","What does the customer order?","Waiter: What would you like?\nCustomer: A chicken sandwich and a glass of orange juice, please.",["A burger and tea","A chicken sandwich and orange juice","Noodles and water","A salad and milk"],1,"The order is a chicken sandwich and orange juice."],
+["listen","How does the speaker feel?","A: I passed the English competition!\nB: That's wonderful. You must be very proud.\nA: I am. I practised every day.",["Disappointed","Worried","Proud and happy","Bored"],2,"The speaker feels proud and happy."],
+["listen","What should Leo bring?","Teacher: Don't forget our outdoor activity tomorrow.\nLeo: Should I bring my notebook?\nTeacher: Bring a hat, a water bottle, and your lunch.",["A notebook only","A hat, water, and lunch","A camera and a ball","A jacket and shoes"],1,"The teacher lists three things."],
+["listen","What is the problem?","A: The bus is late. We may miss the opening show.\nB: Let's call the organiser and tell them.",["The bus is late","The tickets are lost","The show is cancelled","The road is closed"],0,"The bus is late."],
+["listen","What is the best response?","A: Would you mind helping me carry these books?\nB: ...",["Never mind","Not at all. I'd be happy to help","I don't think so yesterday","You are welcome"],1,"A polite response is: Not at all. I'd be happy to help."]
+],
+music:[
+["music","Watch/listen to the song, then answer: What is the main theme of “Count on Me”?","",["Friendship and helping each other","Travelling around the world","Winning a sports match","Buying a new phone"],0,"The song is about friendship, trust, and being there for one another."],
+["music","Which word is closest in meaning to “rely on”?","",["Depend on","Run away from","Look after","Argue with"],0,"Rely on = depend on = mengandalkan."],
+["music","Choose the best meaning of “friendship”.","",["Persahabatan","Persaingan","Perjalanan","Kesempatan"],0,"Friendship means persahabatan."],
+["music","Which situation shows the message of the song?","",["Ignoring a friend in need","Helping a friend who is having a difficult day","Laughing at someone's mistake","Keeping a promise secret"],1,"Helping a friend in need reflects the song's message."],
+["music","Choose the correct sentence about a good friend.","",["A good friend supports you","A good friend never listens","A good friend always laughs at you","A good friend breaks promises"],0,"A good friend supports you."],
+["music","Which adjective best describes the song's message?","",["Supportive","Cruel","Careless","Selfish"],0,"Supportive = suka mendukung."]
+],
+dialogue:[
+["dialogue","Complete the dialogue: “Would you like to join our English club?”","",["Yes, I'd love to.","I am 15 years yesterday.","It is under the table.","No, I don't like yesterday."],0,"Use “Yes, I'd love to” to accept an invitation."],
+["dialogue","Complete the dialogue: “I'm sorry I broke your pencil.”","",["That's all right. Be careful next time.","Congratulations!","Here you are.","Good luck with your exam."],0,"A suitable response to an apology is “That's all right.”"],
+["dialogue","Complete the dialogue: “Could you tell me how to get to the library?”","",["Go straight and turn left.","I am reading a novel.","It costs ten thousand rupiahs.","At seven yesterday."],0,"This gives directions."],
+["dialogue","Complete the dialogue: “What do you think of our class performance?”","",["I think it was fantastic!","I am going to sleep.","It belongs to my sister.","The bus is blue."],0,"This expresses an opinion."],
+["dialogue","Complete the dialogue: “You look tired. What's wrong?”","",["I stayed up late finishing my project.","It is next to the bank.","I prefer orange juice.","See you last week."],0,"This explains why the person is tired."],
+["dialogue","Complete the dialogue: “May I borrow your dictionary?”","",["Of course. Here you are.","I'm thirteen years old.","It was delicious.","Turn right at the corner."],0,"This politely gives permission."],
+["dialogue","Complete the dialogue: “Thank you for helping me.”","",["You're welcome.","I'm sorry to hear that.","Never do it.","Good morning yesterday."],0,"The natural response is “You're welcome.”"],
+["dialogue","Complete the dialogue: “I think we should save water.”","",["I agree. Every drop matters.","I am wearing a jacket.","It happened last Sunday.","The price is twenty."],0,"This expresses agreement."]
+],
+recount:[
+["recount","Look at the story clues. What happened FIRST?","🌅 ➜ 🚌 ➜ 🏛️ ➜ 📸",["They took photos","They arrived at the museum","They woke up early","They went home"],2,"The day begins when they wake up early."],
+["recount","Choose the correct past form of “go”.","",["Goed","Went","Gone yesterday","Going"],1,"Go → went (simple past)."],
+["recount","Read: “Last Sunday, Dina visited her grandmother. They baked cookies together.” What did Dina do?","",["Visited her grandmother","Played football","Went to school","Bought a bicycle"],0,"Dina visited her grandmother."],
+["recount","Choose the correct sentence.","",["We see a movie yesterday.","We saw a movie yesterday.","We seeing a movie yesterday.","We sees a movie yesterday."],1,"Saw is the past form of see."],
+["recount","What is the correct order of a recount text?","",["Events – Orientation – Reorientation","Orientation – Events – Reorientation","Reorientation – Events – Orientation","Title – Opinion – Argument"],1,"A recount usually has orientation, events, and reorientation."],
+["recount","Read: “After the hike, we felt exhausted but happy.” How did they feel?","",["Angry and bored","Tired but happy","Afraid and lonely","Hungry and confused"],1,"Exhausted means very tired."]
+],
+puzzle:[
+["puzzle","Unscramble the word: L I B R A R Y","",["LIBRARY","LIRBARY","LIBRAYR","LYBRARI"],0,"LIBRARY = perpustakaan."],
+["puzzle","Complete the word: E N V _ R O N M E N T","",["I","A","O","U"],0,"ENVIRONMENT = lingkungan."],
+["puzzle","Which word means “menjelajahi”?","",["Explore","Explain","Expect","Escape"],0,"Explore = menjelajahi."],
+["puzzle","Find the opposite of “generous”.","",["Kind","Selfish","Helpful","Friendly"],1,"Selfish is the opposite of generous."],
+["puzzle","Complete: “She is interested ___ learning languages.”","",["on","at","in","for"],2,"The expression is interested in."],
+["puzzle","Which word does NOT belong?","",["Rose","Tulip","Mango","Lily"],2,"Mango is a fruit; the others are flowers."]
+],
+treasure:[
+["visual","TREASURE 1: What does this sign mean?","🚭",["No smoking","No parking","No swimming","No entry"],0,"The sign means no smoking."],
+["listen","TREASURE 2: Listen. What is the announcement about?","Announcement: Attention, passengers. The train to Bandung will depart from platform three in ten minutes.",["A delayed flight","A train departure","A school event","A bus ticket"],1,"It is an announcement about a train departure."],
+["dialogue","TREASURE 3: Choose the most polite request.","",["Give me your pen!","Could I borrow your pen, please?","You must give pen.","Pen, now!"],1,"“Could I... please?” is polite."],
+["recount","TREASURE 4: Complete the sentence: “They ___ football last Saturday.”","",["play","plays","played","playing"],2,"Last Saturday signals simple past: played."],
+["visual","TREASURE 5: Which place is shown?","🏥",["Museum","Hospital","Airport","Stadium"],1,"Hospital = rumah sakit."],
+["listen","TREASURE 6: What is the speaker's suggestion?","A: I have a headache.\nB: You should take a rest and drink some water.",["Study all night","Take a rest and drink water","Run around the field","Skip lunch"],1,"The suggestion is to rest and drink water."]
+]
+};
+let state=load();
+let activeZone=null,idx=0,locked=false,sessionCorrect=0,sessionAnswered=0;
+function load(){try{return JSON.parse(localStorage.getItem("eqv2state"))||{xp:0,done:{},answers:[],name:""};}catch(e){return{xp:0,done:{},answers:[],name:""};}}
+function save(){localStorage.setItem("eqv2state",JSON.stringify(state));renderHomeStats();}
+function totalDone(){return Object.keys(state.done).length;}
+function renderHomeStats(){
+ document.getElementById("xpTop").textContent=state.xp;
+ document.getElementById("xpGame").textContent=state.xp;
+ document.getElementById("doneLabel").textContent=`${totalDone()} / 50 challenges completed`;
+ let pct=Math.round(totalDone()/50*100);document.getElementById("percentLabel").textContent=pct+"%";document.getElementById("homeProgress").style.width=pct+"%";
+}
+function renderZones(){
+ const root=document.getElementById("zones");root.innerHTML="";
+ zones.forEach(z=>{let d=Q[z.id].filter((q,i)=>state.done[z.id+"-"+i]).length;
+ let b=document.createElement("button");b.className="mode";b.innerHTML=`<span class="emoji">${z.icon}</span><strong>${z.name}</strong><small>${z.desc}</small><div class="count">${d}/${z.count} completed · ${z.count} challenges</div>`;b.onclick=()=>startZone(z.id);root.appendChild(b);});
+}
+function goHome(){hideAll();document.getElementById("home").classList.remove("hidden");renderZones();renderHomeStats();}
+function hideAll(){["home","game","results"].forEach(id=>document.getElementById(id).classList.add("hidden"));}
+function startZone(id){activeZone=id;idx=0;sessionCorrect=0;sessionAnswered=0;hideAll();document.getElementById("game").classList.remove("hidden");document.getElementById("zonePill").textContent=zones.find(z=>z.id===id).name;showQuestion();}
+function showQuestion(){
+ locked=false;let q=Q[activeZone][idx];document.getElementById("modeEyebrow").textContent=zones.find(z=>z.id===activeZone).name;document.getElementById("challengeCount").textContent=`Challenge ${idx+1} / ${Q[activeZone].length}`;document.getElementById("gameProgress").style.width=(idx/Q[activeZone].length*100)+"%";document.getElementById("feedback").className="feedback hidden";document.getElementById("nextBtn").classList.add("hidden");
+ const body=document.getElementById("challengeBody");body.innerHTML=`<div class="question">${q[1]}</div>`;
+ if(q[0]==="visual"){body.innerHTML+=`<div class="visual">${q[2]}</div>`;}
+ if(q[0]==="listen"){body.innerHTML+=`<div class="listenbox"><div class="big">🎧</div><p style="white-space:pre-line">${q[2]}</p><button class="secondary" onclick="speakCurrent()">▶ Listen to practice dialogue</button><div class="mini">Latihan dialog singkat dengan suara English dari browser.</div></div>${idx===0?`<div class="card" style="margin:12px 0;padding:14px"><div class="eyebrow">Natural conversation video</div><h3 style="margin:6px 0">Daily Life Easy Conversations</h3><p class="mini">English in Comfort · slow and clear two-person dialogues. Dengarkan percakapan, perhatikan intonasi, lalu coba ulangi satu kalimat.</p><div class="youtube"><iframe src="https://www.youtube.com/embed/4EtXW3nnfPI?rel=0" title="English Listening Practice: Daily Life Easy Conversations for Beginners" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="origin" allowfullscreen></iframe></div><a href="https://www.youtube.com/watch?v=4EtXW3nnfPI" target="_blank" rel="noopener" style="display:inline-block;color:#ffd166;font-weight:800;margin-top:8px">▶ Open directly on YouTube ↗</a><p class="mini">Jika pemutar menampilkan Error 153 saat file dibuka langsung dari komputer/HP, gunakan tautan YouTube di atas. Embed biasanya lebih andal setelah game dijalankan dari alamat HTTPS.</p></div>`:""}`;}
+ if(q[0]==="music"){body.innerHTML+=`<div class="listenbox"><div class="big">🎶</div><p>Music Festival special stage</p><div class="mini">Putar video lagu di bawah, lalu jawab tantangan berdasarkan tema dan kosakata.</div></div>${idx===0?'<div class="youtube"><iframe src="https://www.youtube.com/embed/6k8cpUkKK4c?rel=0" title="Count on Me — Bruno Mars" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="origin" allowfullscreen></iframe></div><a href="https://www.youtube.com/watch?v=6k8cpUkKK4c" target="_blank" rel="noopener" style="display:inline-block;color:#ffd166;font-weight:800;margin:8px 0">▶ Open song directly on YouTube ↗</a><p class="mini">Jika muncul Error 153 pada file lokal, gunakan tautan langsung. Embed lebih andal saat game di-host pada alamat HTTPS.</p>':'<div class="scene">🎤 Think about the song’s theme: friendship, support, and being there for others.</div>'}`;}
+ if(q[0]==="dialogue"||q[0]==="recount"||q[0]==="puzzle"){body.innerHTML+=`<div class="scene">${q[2]||"💬 Choose the best answer to complete the challenge."}</div>`;}
+ body.innerHTML+=`<div class="options">${q[3].map((a,i)=>`<button class="opt" onclick="answer(${i})">${a}</button>`).join("")}</div>`;
+}
+function speakCurrent(){let q=Q[activeZone][idx];if(!("speechSynthesis" in window)){alert("Browser ini belum mendukung text-to-speech. Baca dialog yang tampil di layar.");return;}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(q[2]);u.lang="en-US";u.rate=.88;speechSynthesis.speak(u);}
+function answer(n){
+ if(locked)return;locked=true;sessionAnswered++;let q=Q[activeZone][idx],ok=n===q[4];if(ok){sessionCorrect++;state.xp+=10;}else{state.xp+=2;}
+ let key=activeZone+"-"+idx;state.done[key]=true;state.answers.push({date:new Date().toISOString(),player:document.getElementById("playerName").value.trim()||"Guest",zone:activeZone,challenge:idx+1,question:q[1],chosen:q[3][n],correct:q[3][q[4]],is_correct:ok,points:ok?10:2});
+ save();document.querySelectorAll(".opt").forEach((b,i)=>{b.disabled=true;if(i===q[4])b.classList.add("correct");else if(i===n&&!ok)b.classList.add("wrong");});
+ let fb=document.getElementById("feedback");fb.className="feedback "+(ok?"good":"bad");fb.innerHTML=(ok?"✅ Correct! +10 XP":"💡 Not quite. +2 XP") +"<br>"+q[5];document.getElementById("nextBtn").classList.remove("hidden");document.getElementById("nextBtn").textContent=idx===Q[activeZone].length-1?"Finish zone 🏁":"Next challenge ➜";
+}
+function nextChallenge(){if(idx<Q[activeZone].length-1){idx++;showQuestion();}else{document.getElementById("gameProgress").style.width="100%";showZoneFinish();}}
+function showZoneFinish(){let z=zones.find(x=>x.id===activeZone);let body=document.getElementById("challengeBody");body.innerHTML=`<div style="text-align:center;padding:22px 4px"><div style="font-size:70px">🎉</div><h2>${z.name} completed!</h2><p>You answered ${sessionCorrect} of ${sessionAnswered} correctly.</p><p style="color:var(--gold);font-weight:900">+${sessionCorrect*10+(sessionAnswered-sessionCorrect)*2} XP earned</p><button class="action" onclick="goHome()">Return to Festival Map</button></div>`;document.getElementById("feedback").classList.add("hidden");document.getElementById("nextBtn").classList.add("hidden");}
+function showResults(){hideAll();document.getElementById("results").classList.remove("hidden");document.getElementById("resultXP").textContent=state.xp;document.getElementById("resultDone").textContent=totalDone();let correct=state.answers.filter(a=>a.is_correct).length;document.getElementById("resultAccuracy").textContent=(state.answers.length?Math.round(correct/state.answers.length*100):0)+"%";let root=document.getElementById("resultZones");root.innerHTML=zones.map(z=>{let n=Q[z.id].filter((q,i)=>state.done[z.id+"-"+i]).length;return `<div class="rank"><span>${z.icon} ${z.name}</span><b>${n}/${z.count}</b></div>`}).join("");}
+function exportCSV(){let rows=[["date","player","zone","challenge","question","chosen","correct_answer","is_correct","points"],...state.answers.map(a=>[a.date,a.player,a.zone,a.challenge,a.question,a.chosen,a.correct,a.is_correct,a.points])];let csv=rows.map(r=>r.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(",")).join("\r\n");let blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="english-quest-results.csv";a.click();URL.revokeObjectURL(a.href);}
+function resetProgress(){if(confirm("Hapus semua progres lokal di perangkat ini?")){state={xp:0,done:{},answers:[],name:""};save();goHome();}}
+document.getElementById("playerName").value=state.name||"";document.getElementById("playerName").addEventListener("change",e=>{state.name=e.target.value.trim();save();});
+renderZones();renderHomeStats();
+</script>
+</body>
+</html>
